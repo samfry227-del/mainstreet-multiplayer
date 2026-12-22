@@ -12,19 +12,34 @@ export class World extends DurableObject {
 
   async webSocketMessage(ws, message) {
     for (const s of this.ctx.getWebSockets()) {
-      if (s !== ws) {
+      if (s === ws) continue;
+      try {
+        s.send(message);
+      } catch (err) {
+        console.warn("Broadcast send failed; closing stale socket:", err);
         try {
-          s.send(message);
-        }
-        catch {}
+          s.close(1011, "Send failed");
+        } catch {}
       }
     }
+  }
+
+  async webSocketClose(ws, code, reason) {
+    try {
+      ws.close(code, reason);
+    } catch {}
+  }
+
+  async webSocketError(ws, error) {
+    console.warn("WebSocket error:", error);
+    try {
+      ws.close(1011, "WebSocket error");
+    } catch {}
   }
 }
 
 export default {
   fetch(request, env) {
     return env.WORLD.getByName("main").fetch(request);
-  }
+  },
 };
-
