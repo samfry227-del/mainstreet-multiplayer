@@ -1,0 +1,11 @@
+{
+  "name": "mainstreet-multiplayer",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "durable_objects": {
+    "bindings": [{ "name": "WORLD", "class_name": "World" }]
+  },
+  "exports": {
+    "World": { "type": "durable-object", "storage": "sqlite" }
+  }
+}
