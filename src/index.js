@@ -12,7 +12,12 @@ export class World extends DurableObject {
 
   async webSocketMessage(ws, message) {
     for (const s of this.ctx.getWebSockets()) {
-      if (s !== ws) s.send(message);
+      if (s !== ws) {
+        try {
+          s.send(message);
+        }
+        catch {}
+      }
     }
   }
 }
